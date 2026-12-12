@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Product Roadmap Prioritiser — RICE &amp; ICE Scoring Tool</title>
+<meta name="description" content="Rank product initiatives in minutes with RICE and ICE scoring. Add roadmap items, see a live ranked Now / Next / Later list, and export it. Free for up to 6 items; Full unlock ₹499 one-time.">
+<link rel="canonical" href="https://roadmap.productbyronee.me/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Product Roadmap Prioritiser">
+<meta property="og:title" content="Product Roadmap Prioritiser — RICE &amp; ICE Scoring Tool">
+<meta property="og:description" content="Add initiatives, score them with RICE or ICE, and get a ranked Now / Next / Later roadmap. Free up to 6 items; Full ₹499 one-time.">
+<meta property="og:url" content="https://roadmap.productbyronee.me/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Product Roadmap Prioritiser — RICE &amp; ICE Scoring Tool">
+<meta name="twitter:description" content="Rank roadmap initiatives with RICE and ICE scoring. Free up to 6 items; Full unlock ₹499 one-time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b7a75'/%3E%3Crect x='18' y='22' width='64' height='12' rx='6' fill='white'/%3E%3Crect x='18' y='44' width='46' height='12' rx='6' fill='white' opacity='.75'/%3E%3Crect x='18' y='66' width='30' height='12' rx='6' fill='white' opacity='.5'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Product Roadmap Prioritiser","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://roadmap.productbyronee.me/","description":"Rank product initiatives with RICE and ICE prioritisation scoring and export a ranked Now / Next / Later roadmap.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"INR"},{"@type":"Offer","name":"Full","price":"499","priceCurrency":"INR"}]}
+</script>
+<style>
+:root{
+  --bg:#eef2f5;--surface:#ffffff;--surface2:#f4f7f9;--ink:#10222f;--muted:#54687a;
+  --line:#d5e0e8;--teal:#0b7a75;--teal-ink:#ffffff;--teal-soft:#e0f2f0;
+  --amber:#9a5b00;--amber-soft:#fdf0d8;--rose:#a83247;--rose-soft:#fbe7ea;
+  --shadow:0 10px 30px rgba(16,34,47,.08);--radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0b141c;--surface:#13202c;--surface2:#182837;--ink:#e8f0f5;--muted:#9db2c0;
+  --line:#26394a;--teal:#2fc4b8;--teal-ink:#06231f;--teal-soft:#123b3a;
+  --amber:#f0b04a;--amber-soft:#3d2f12;--rose:#f08a99;--rose-soft:#3d1f26;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+a{color:var(--teal)}
+.wrap{width:min(1600px,100%);margin:0 auto;padding:clamp(12px,2.5vw,32px)}
+header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:4px 0 14px}
+.brand{font-weight:800;letter-spacing:-.01em;font-size:1.05rem}
+.brand span{color:var(--teal)}
+.top nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 8px}
+.top nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.btn.small{min-height:38px;padding:6px 12px;font-size:.88rem;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.hero{padding:clamp(8px,2vw,24px) 0 18px;max-width:900px}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+.hero h1 .accent{color:var(--teal)}
+.hero p{margin:0;color:var(--muted);font-size:clamp(1rem,1.6vw,1.15rem)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.stat .n{font-size:1.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+.stat.now .n{color:var(--teal)} .stat.next .n{color:var(--amber)} .stat.later .n{color:var(--rose)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+@media (min-width:980px){.grid{grid-template-columns:minmax(360px,460px) 1fr}.col-form{position:sticky;top:16px}}
+@media (min-width:1500px){.grid{grid-template-columns:520px 1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(16px,2.4vw,28px)}
+.panel h2{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.01em}
+.panel .sub{margin:0 0 16px;color:var(--muted);font-size:.94rem}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;font-weight:800;color:var(--muted);padding:8px}
+.seg button[aria-pressed="true"]{background:var(--teal);color:var(--teal-ink)}
+label.field{display:block;margin-bottom:14px}
+label.field .fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+label.field .hint{color:var(--muted);font-weight:500;font-size:.8rem}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--surface2);
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;font-size:1rem}
+textarea{min-height:60px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.frow{grid-template-columns:1fr}}
+.preview{display:flex;align-items:center;gap:14px;background:var(--teal-soft);border:1px dashed var(--line);
+  border-radius:14px;padding:12px 16px;margin:4px 0 14px}
+.preview .big{font-size:2rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.preview .lab{color:var(--muted);font-size:.85rem;font-weight:600}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px}
+.limit-note{margin:12px 0 0;color:var(--muted);font-size:.88rem}
+.limit-note strong{color:var(--ink)}
+.ranked-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ranked-head h2{margin:0}
+.top-pick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;background:var(--teal-soft);
+  border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:14px 0}
+.top-pick .l{font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.top-pick .name{font-weight:800}
+.top-pick .score{color:var(--muted);font-variant-numeric:tabular-nums}
+ol.ranked{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:1500px){ol.ranked{grid-template-columns:1fr 1fr}}
+li.item{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:var(--surface2)}
+.item-top{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:800;background:var(--surface);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+li.item.bucket-now .rank{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.item-main{flex:1;min-width:0}
+.item-name{font-weight:800;overflow-wrap:anywhere}
+.item-notes{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:.76rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--surface);color:var(--muted)}
+.chip.bucket-now{color:var(--teal);background:var(--teal-soft)}
+.chip.bucket-next{color:var(--amber);background:var(--amber-soft)}
+.chip.bucket-later{color:var(--rose);background:var(--rose-soft)}
+.item-score{text-align:right;flex:0 0 auto}
+.item-score .s{font-size:1.35rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.item-score .u{color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.bar{height:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.item-actions{display:flex;gap:8px;margin-top:12px}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px 18px;text-align:center;color:var(--muted)}
+.export-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.export-note{width:100%;color:var(--muted);font-size:.85rem;margin:2px 0 0}
+section.block{margin-top:clamp(28px,4vw,52px)}
+section.block>h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;margin:0 0 6px}
+section.block>.lede{color:var(--muted);margin:0 0 18px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.card.pop{border:2px solid var(--teal)}
+.card h3{margin:0 0 4px;font-size:1.1rem}
+.price{font-size:2.2rem;font-weight:800;line-height:1.1}
+.price small{font-size:.9rem;color:var(--muted);font-weight:600}
+.card ul{margin:14px 0;padding-left:20px;color:var(--muted)}
+.card ul li{margin:6px 0}
+.card .btn{width:100%}
+.badge{display:inline-block;background:var(--teal-soft);color:var(--teal);font-size:.74rem;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px;margin-bottom:10px}
+details summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--teal);font-weight:800}
+details[open] summary::after{content:"–"}
+details .body{padding:0 0 16px;color:var(--muted)}
+details .body p{margin:8px 0}
+code{background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;color:var(--ink)}
+footer{margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--line);padding:22px 0 10px;color:var(--muted);font-size:.9rem}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);
+  width:min(520px,calc(100vw - 32px));padding:26px;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(5,15,22,.55)}
+dialog h2{margin:0 0 8px;font-size:1.35rem}
+dialog p{color:var(--muted)}
+.pay-note{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;
+  font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dialog-actions .btn{flex:1}
+.activate{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.activate .frow{grid-template-columns:1fr auto;align-items:end}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;font-weight:700;opacity:0;
+  pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{
+  header.top,.hero .cta,.col-form,.export-bar,.item-actions,section.block,footer,.toast{display:none!important}
+  body{background:#fff;color:#000}.wrap{padding:0}.panel{box-shadow:none;border:0}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">Roadmap <span>Prioritiser</span></div>
+  <nav aria-label="Page">
+    <a href="#tool">Tool</a><a href="#how">How scoring works</a><a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a><a href="#policies">Policies</a>
+    <button type="button" class="btn small" id="theme-toggle" aria-label="Toggle dark or light theme">🌙 Dark</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Rank your roadmap. <span class="accent">Defend every slot.</span></h1>
+  <p>Add initiatives, score them with RICE or ICE, and get a live ranked Now / Next / Later list you can take into your next planning meeting. Free for up to 6 items — no sign-up, and your data stays on your device.</p>
+  <div class="cta">
+    <a class="btn primary" href="#tool">Start prioritising — free</a>
+    <a class="btn" href="#pricing">Full unlock · ₹499 one-time</a>
+  </div>
+</div>
+
+<div class="stats" aria-label="Roadmap summary">
+  <div class="stat"><div class="n" id="stat-total">0</div><div class="l">Items scored</div></div>
+  <div class="stat now"><div class="n" id="stat-now">0</div><div class="l">Now</div></div>
+  <div class="stat next"><div class="n" id="stat-next">0</div><div class="l">Next</div></div>
+  <div class="stat later"><div class="n" id="stat-later">0</div><div class="l">Later</div></div>
+</div>
+
+<main class="grid" id="tool">
+  <div class="col-form">
+    <section class="panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add an initiative</h2>
+      <p class="sub">Pick a framework, score honestly, and watch the ranking update. Switch frameworks any time — scores are recalculated for every item.</p>
+      <div class="seg" role="group" aria-label="Scoring framework">
+        <button type="button" id="fw-rice" aria-pressed="true">RICE</button>
+        <button type="button" id="fw-ice" aria-pressed="false">ICE</button>
+      </div>
+      <form id="item-form">
+        <label class="field"><span class="fl">Initiative name</span>
+          <input type="text" id="f-name" maxlength="120" placeholder="e.g. One-click checkout" required autocomplete="off">
+        </label>
+        <label class="field"><span class="fl">Notes <span class="hint">(optional — why now, dependencies…)</span></span>
+          <textarea id="f-notes" maxlength="300" placeholder="Optional context for the team"></textarea>
+        </label>
+        <div id="rice-fields">
+          <div class="frow">
+            <label class="field"><span class="fl">Reach <span class="hint">people / quarter</span></span>
+              <input type="number" id="f-reach" min="0" step="any" value="1000" required>
+            </label>
+            <label class="field"><span class="fl">Impact <span class="hint">per person</span></span>
+              <select id="f-impact">
+                <option value="3">3 — Massive</option>
+                <option value="2" selected>2 — High</option>
+                <option value="1">1 — Medium</option>
+                <option value="0.5">0.5 — Low</option>
+                <option value="0.25">0.25 — Minimal</option>
+              </select>
+            </label>
+          </div>
+          <div class="frow">
+            <label class="field"><span class="fl">Confidence <span class="hint">%</span></span>
+              <input type="number" id="f-confidence" min="1" max="100" step="1" value="80" required>
+            </label>
+            <label class="field"><span class="fl">Effort <span class="hint">person-weeks</span></span>
+              <input type="number" id="f-effort" min="0.1" step="any" value="4" required>
+            </label>
+          </div>
+        </div>
+        <div id="ice-fields" hidden>
+          <div class="frow">
+            <label class="field"><span class="fl">Impact <span class="hint">1–10</span></span>
+              <input type="number" id="f-ice-impact" min="1" max="10" step="1" value="8" required>
+            </label>
+            <label class="field"><span class="fl">Confidence <span class="hint">1–10</span></span>
+              <input type="number" id="f-ice-confidence" min="1" max="10" step="1" value="7" required>
+            </label>
+          </div>
+          <label class="field"><span class="fl">Ease <span class="hint">1–10, higher = easier to ship</span></span>
+            <input type="number" id="f-ice-ease" min="1" max="10" step="1" value="6" required>
+          </label>
+        </div>
+        <div class="preview" aria-live="polite">
+          <div class="big" id="preview-score">0</div>
+          <div class="lab" id="preview-label">RICE score for this item</div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="submit-btn">Add to roadmap</button>
+          <button type="button" class="btn" id="cancel-edit" hidden>Cancel edit</button>
+        </div>
+        <p class="limit-note" id="limit-note"></p>
+      </form>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="ranked-heading">
+    <div class="ranked-head">
+      <h2 id="ranked-heading">Ranked roadmap</h2>
+      <button type="button" class="btn small" id="load-samples">Load sample items</button>
+    </div>
+    <div class="top-pick" id="top-pick" hidden>
+      <span class="l">Top pick</span><span class="name" id="top-pick-name"></span><span class="score" id="top-pick-score"></span>
+    </div>
+    <ol class="ranked" id="ranked-list"></ol>
+    <div class="empty" id="empty-state" hidden>
+      <p><strong>No initiatives yet.</strong></p>
+      <p>Add your first item on the left, or load the samples to see how ranking works.</p>
+    </div>
+    <div class="export-bar">
+      <button type="button" class="btn small" id="export-csv">⬇ Export CSV</button>
+      <button type="button" class="btn small" id="export-md">Copy as Markdown</button>
+      <button type="button" class="btn small" id="export-print">Print / PDF</button>
+      <button type="button" class="btn small" id="clear-all">Clear all</button>
+      <p class="export-note" id="export-note">Exports are part of Full (₹499 one-time). Your items are saved only in this browser on this device — nothing is uploaded.</p>
+    </div>
+  </section>
+</main>
+
+<section class="block" id="how">
+  <h2>How the scoring works</h2>
+  <p class="lede">Two proven frameworks, one ranked list. Use RICE when you have reach data; use ICE for fast, gut-check prioritisation.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="badge">RICE</span>
+      <h3>Reach × Impact × Confidence ÷ Effort</h3>
+      <ul>
+        <li><strong>Reach</strong> — how many people it touches per quarter.</li>
+        <li><strong>Impact</strong> — 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal.</li>
+        <li><strong>Confidence</strong> — how sure you are, as a percentage.</li>
+        <li><strong>Effort</strong> — person-weeks to ship. Higher RICE = do sooner.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge">ICE</span>
+      <h3>(Impact + Confidence + Ease) ÷ 3</h3>
+      <ul>
+        <li><strong>Impact</strong> — expected upside, 1–10.</li>
+        <li><strong>Confidence</strong> — strength of evidence, 1–10.</li>
+        <li><strong>Ease</strong> — how easy it is to ship, 1–10.</li>
+        <li>Score is out of 10. Higher ICE = do sooner.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge">Now / Next / Later</span>
+      <h3>Buckets from the ranking</h3>
+      <ul>
+        <li>Top third of your list is labelled <strong>Now</strong>.</li>
+        <li>Middle third is <strong>Next</strong>, bottom third is <strong>Later</strong>.</li>
+        <li>Buckets move automatically as scores change.</li>
+        <li>A score is a decision aid, not a guarantee of outcomes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pricing">
+  <h2>Pricing</h2>
+  <p class="lede">Start free. Pay once only when your roadmap outgrows the free limit or you need exports for your team.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Free</h3>
+      <div class="price">₹0</div>
+      <ul>
+        <li>Up to 6 initiatives</li>
+        <li>RICE and ICE scoring</li>
+        <li>Live ranked Now / Next / Later list</li>
+        <li>Saved on your device, no sign-up</li>
+      </ul>
+      <a class="btn" href="#tool">Use the free tool</a>
+    </div>
+    <div class="card pop">
+      <span class="badge">Most useful</span>
+      <h3>Full</h3>
+      <div class="price">₹499 <small>one-time, no subscription</small></div>
+      <ul>
+        <li>Unlimited initiatives</li>
+        <li>Export ranked roadmap as CSV</li>
+        <li>Copy as Markdown for docs &amp; tickets</li>
+        <li>Print / save as PDF</li>
+        <li>Activation code for this browser after payment verification</li>
+      </ul>
+      <button type="button" class="btn primary" id="buy-full">Unlock Full — ₹499</button>
+      <p class="limit-note" id="full-status">Payment via Razorpay (UPI / cards / netbanking). Enter the exact amount ₹499 and the note shown at checkout; activation follows verification, usually within one working day.</p>
+    </div>
+  </div>
+  <div class="activate panel" style="margin-top:14px">
+    <h2 style="font-size:1.1rem">Already paid?</h2>
+    <p class="sub">Enter the activation code sent to the email you put in your Razorpay payment note.</p>
+    <div class="frow">
+      <label class="field" style="margin:0"><span class="fl">Activation code</span>
+        <input type="text" id="activation-code" placeholder="ROADMAP-…" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <button type="button" class="btn primary" id="activate-btn">Activate Full</button>
+    </div>
+    <p class="limit-note" id="activate-msg" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <h2>Frequently asked questions</h2>
+  <p class="lede">Everything else worth knowing before you pay.</p>
+  <details><summary>How do I pay for Full?</summary><div class="body">
+    <p>Tap “Unlock Full — ₹499”. You will be taken to the secure Razorpay payment page. Enter the <strong>exact amount ₹499</strong> and add the note shown in the payment dialog, including the email address where your activation code should be sent. We never see or store your card, UPI or bank details — Razorpay handles the payment.</p>
+  </div></details>
+  <details><summary>How does activation work?</summary><div class="body">
+    <p>After your payment is verified (usually within one working day), an activation code is sent to the email in your payment note. Enter it in “Already paid?” above and Full unlocks in this browser. Keep the code safe — you can reuse it if you clear your browser data.</p>
+  </div></details>
+  <details><summary>Where is my roadmap data stored?</summary><div class="body">
+    <p>Only in your browser’s local storage on this device. Nothing you type into the tool is uploaded to a server. Clearing browser data or using a different browser/device starts with an empty list, so export anything important.</p>
+  </div></details>
+  <details><summary>RICE or ICE — which should I use?</summary><div class="body">
+    <p>RICE suits teams with usage data: reach and effort keep big, expensive bets honest. ICE is faster for early-stage or internal tools where reach is hard to estimate. You can switch frameworks at any time; every item keeps both sets of inputs.</p>
+  </div></details>
+  <details><summary>Does a high score predict results?</summary><div class="body">
+    <p>No. Scores organise judgement; they do not predict revenue, adoption or delivery outcomes, and nothing here is a guarantee of earnings or business results. Pressure-test the inputs with your team before committing.</p>
+  </div></details>
+</section>
+
+<section class="block" id="policies">
+  <h2>Policies</h2>
+  <p class="lede">Plain-English terms for this tool.</p>
+  <details><summary>Terms of use</summary><div class="body">
+    <p>Product Roadmap Prioritiser is a decision-support tool provided “as is”. Scores and rankings depend entirely on the inputs you enter and do not constitute business, financial or investment advice, nor any guarantee of outcomes or earnings.</p>
+    <p>The free tier allows up to 6 initiatives. Full (₹499, one-time) unlocks unlimited initiatives and exports in the browser where the activation code is entered. Please do not share or resell your activation code; codes found to be publicly shared may be rotated.</p>
+    <p>You are responsible for backing up your data via export. Because data lives only in your browser, we cannot recover lists lost through cleared storage, device loss or browser changes.</p>
+  </div></details>
+  <details><summary>Privacy policy</summary><div class="body">
+    <p>The tool collects no personal data. Initiatives, scores, theme choice and activation status are stored only in your browser’s local storage and are never transmitted to us.</p>
+    <p>Payments are processed by Razorpay on their own page; the email address you write in the payment note is used only to verify your payment and send your activation code. We do not sell personal data. This static site sets no advertising or analytics cookies.</p>
+  </div></details>
+  <details><summary>Refund &amp; cancellation policy</summary><div class="body">
+    <p>Full is a one-time ₹499 digital unlock; there is no subscription to cancel.</p>
+    <p>If you paid the exact amount with the correct note and activation is not delivered within two working days, or you were charged twice for the same unlock, contact us via <a href="https://productbyronee.me" rel="noopener">productbyronee.me</a> with your payment reference for a full refund of the duplicate or undelivered purchase. Once an activation code has been delivered and used, refunds are not normally available because the digital product has been consumed, except where required by law.</p>
+    <p>Approved refunds are returned to the original payment method via Razorpay; bank processing times vary.</p>
+  </div></details>
+  <details><summary>Contact</summary><div class="body">
+    <p>Questions about payment, activation or refunds: reach out via <a href="https://productbyronee.me" rel="noopener">productbyronee.me</a> and include your Razorpay payment reference (never your card, UPI PIN or bank credentials — we will never ask for them).</p>
+  </div></details>
+</section>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="#tool">Tool</a><a href="#how">How scoring works</a><a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a><a href="#policies">Policies</a>
+    <a href="https://productbyronee.me" rel="noopener">productbyronee.me</a>
+  </nav>
+  <p>Product Roadmap Prioritiser — RICE &amp; ICE scoring for product teams. Free up to 6 items; Full ₹499 one-time. Scores are a decision aid, not a guarantee of results.</p>
+</footer>
+</div>
+
+<dialog id="pay-dialog" aria-labelledby="pay-title">
+  <h2 id="pay-title">Unlock Full — ₹499</h2>
+  <p>Pay on Razorpay’s secure page. Enter the <strong>exact amount ₹499</strong> and add this note, replacing the email with your own so your activation code can be sent to you:</p>
+  <p class="pay-note" id="pay-note">Roadmap Prioritiser Full – your@email.com</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" id="copy-note">Copy note</button>
+    <a class="btn primary" id="pay-link" href="https://razorpay.me/@roneemedhilabs" target="_blank" rel="noopener">Continue to Razorpay — ₹499</a>
+  </div>
+  <p>Activation after payment verification, usually within one working day. The activation code is sent to the email in your payment note; enter it under “Already paid?” on this page.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" id="pay-close">Close</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+var FREE_LIMIT = 6;
+var FULL_PRICE_INR = 499;
+var RAZORPAY_URL = "https://razorpay.me/@roneemedhilabs";
+var PAY_NOTE = "Roadmap Prioritiser Full – your@email.com";
+/* Activation is issued manually after Razorpay payment verification.
+   Only hashes of the current code live here; rotate by replacing both. */
+var ACTIVATION_HASHES = ["eaf90445", "64765de2"];
+var LS_ITEMS = "roadmap-prioritiser:items:v1";
+var LS_FULL = "roadmap-prioritiser:full:v1";
+var LS_THEME = "roadmap-prioritiser:theme:v1";
+var LS_FW = "roadmap-prioritiser:framework:v1";
+
+function clamp(n, lo, hi) { n = Number(n); if (!isFinite(n)) n = lo; return Math.min(hi, Math.max(lo, n)); }
+function riceScore(item) {
+  var reach = Math.max(0, Number(item.reach) || 0);
+  var impact = clamp(item.impact, 0, 3);
+  var confidence = clamp(item.confidence, 0, 100) / 100;
+  var effort = Math.max(0.1, Number(item.effort) || 0.1);
+  return reach * impact * confidence / effort;
+}
+function iceScore(item) {
+  return (clamp(item.iceImpact, 1, 10) + clamp(item.iceConfidence, 1, 10) + clamp(item.iceEase, 1, 10)) / 3;
+}
+function scoreOf(item, framework) { return framework === "ice" ? iceScore(item) : riceScore(item); }
+function bucketFor(rankIndex, total) {
+  if (total <= 1) return "now";
+  var third = Math.ceil(total / 3);
+  if (rankIndex < third) return "now";
+  if (rankIndex < third * 2) return "next";
+  return "later";
+}
+function rankItems(items, framework) {
+  return items.map(function (item) {
+    var copy = {}; for (var k in item) copy[k] = item[k];
+    copy.score = scoreOf(item, framework);
+    return copy;
+  }).sort(function (a, b) { return b.score - a.score || String(a.name).localeCompare(String(b.name)); })
+    .map(function (item, i, arr) { item.rank = i + 1; item.bucket = bucketFor(i, arr.length); return item; });
+}
+function fmtScore(score, framework) {
+  if (framework === "ice") return score.toFixed(1);
+  if (score >= 100) return String(Math.round(score));
+  if (score >= 10) return score.toFixed(1);
+  return score.toFixed(2);
+}
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function csvCell(s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }
+function toCsv(ranked, framework) {
+  var head = framework === "ice"
+    ? ["Rank", "Initiative", "Bucket", "ICE score", "Impact", "Confidence", "Ease", "Notes"]
+    : ["Rank", "Initiative", "Bucket", "RICE score", "Reach", "Impact", "Confidence %", "Effort (person-weeks)", "Notes"];
+  var lines = [head.map(csvCell).join(",")];
+  ranked.forEach(function (it) {
+    var row = framework === "ice"
+      ? [it.rank, it.name, it.bucket, fmtScore(it.score, framework), it.iceImpact, it.iceConfidence, it.iceEase, it.notes || ""]
+      : [it.rank, it.name, it.bucket, fmtScore(it.score, framework), it.reach, it.impact, it.confidence, it.effort, it.notes || ""];
+    lines.push(row.map(csvCell).join(","));
+  });
+  return lines.join("\r\n") + "\r\n";
+}
+function toMarkdown(ranked, framework) {
+  var label = framework === "ice" ? "ICE" : "RICE";
+  var lines = ["# Ranked roadmap (" + label + ")", "",
+    "| Rank | Initiative | Bucket | " + label + " score |", "| --- | --- | --- | --- |"];
+  ranked.forEach(function (it) {
+    lines.push("| " + it.rank + " | " + String(it.name).replace(/\|/g, "\\|") + " | " +
+      it.bucket + " | " + fmtScore(it.score, framework) + " |");
+  });
+  return lines.join("\n") + "\n";
+}
+function codeHashes(code) {
+  var s = String(code || "").trim().toUpperCase();
+  var h1 = 5381, h2 = 0, i, c;
+  for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); h1 = (((h1 * 33) ^ c) >>> 0); }
+  for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); h2 = ((c + h2 * 65599) >>> 0); }
+  return [h1.toString(16), h2.toString(16)];
+}
+function isValidActivationCode(code) {
+  var h = codeHashes(code);
+  return h[0] === ACTIVATION_HASHES[0] && h[1] === ACTIVATION_HASHES[1];
+}
+function sampleItems() {
+  return [
+    { id: "s1", name: "One-click checkout", notes: "Cuts drop-off at payment", reach: 5000, impact: 2, confidence: 80, effort: 6, iceImpact: 9, iceConfidence: 8, iceEase: 5 },
+    { id: "s2", name: "Saved payment methods", notes: "Returning users first", reach: 3000, impact: 1, confidence: 90, effort: 3, iceImpact: 7, iceConfidence: 9, iceEase: 7 },
+    { id: "s3", name: "AI support copilot", notes: "Needs data review", reach: 8000, impact: 3, confidence: 50, effort: 16, iceImpact: 10, iceConfidence: 5, iceEase: 3 },
+    { id: "s4", name: "Dark mode polish", notes: "Frequent request, low reach", reach: 1200, impact: 0.5, confidence: 100, effort: 2, iceImpact: 4, iceConfidence: 10, iceEase: 8 }
+  ];
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { FREE_LIMIT: FREE_LIMIT, FULL_PRICE_INR: FULL_PRICE_INR, RAZORPAY_URL: RAZORPAY_URL,
+    riceScore: riceScore, iceScore: iceScore, rankItems: rankItems, bucketFor: bucketFor,
+    toCsv: toCsv, toMarkdown: toMarkdown, escapeHtml: escapeHtml, isValidActivationCode: isValidActivationCode };
+}
+
+if (typeof document !== "undefined") {
+  var $ = function (id) { return document.getElementById(id); };
+  var items = [];
+  var framework = "rice";
+  var isFull = false;
+  var editingId = null;
+  var toastTimer = null;
+
+  function lsGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+  function lsSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) {} }
+  function lsDel(key) { try { window.localStorage.removeItem(key); } catch (e) {} }
+
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+  }
+
+  /* Theme */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    $("theme-toggle").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+  var savedTheme = lsGet(LS_THEME);
+  applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme
+    : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  $("theme-toggle").addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next); lsSet(LS_THEME, next);
+  });
+
+  /* State */
+  function saveItems() { lsSet(LS_ITEMS, JSON.stringify(items)); }
+  function loadState() {
+    isFull = lsGet(LS_FULL) === "1";
+    framework = lsGet(LS_FW) === "ice" ? "ice" : "rice";
+    var raw = lsGet(LS_ITEMS);
+    if (raw) {
+      try { var parsed = JSON.parse(raw); if (Array.isArray(parsed)) items = parsed; } catch (e) { items = []; }
+    } else {
+      items = sampleItems(); saveItems();
+    }
+  }
+
+  function readForm() {
+    return {
+      name: $("f-name").value.trim(),
+      notes: $("f-notes").value.trim(),
+      reach: clamp($("f-reach").value, 0, 100000000),
+      impact: clamp($("f-impact").value, 0.25, 3),
+      confidence: clamp($("f-confidence").value, 1, 100),
+      effort: Math.max(0.1, Number($("f-effort").value) || 0.1),
+      iceImpact: clamp($("f-ice-impact").value, 1, 10),
+      iceConfidence: clamp($("f-ice-confidence").value, 1, 10),
+      iceEase: clamp($("f-ice-ease").value, 1, 10)
+    };
+  }
+  function updatePreview() {
+    var draft = readForm();
+    $("preview-score").textContent = fmtScore(scoreOf(draft, framework), framework);
+    $("preview-label").textContent = (framework === "ice" ? "ICE score (out of 10)" : "RICE score") + " for this item";
+  }
+  function setFramework(fw) {
+    framework = fw; lsSet(LS_FW, fw);
+    $("fw-rice").setAttribute("aria-pressed", fw === "rice" ? "true" : "false");
+    $("fw-ice").setAttribute("aria-pressed", fw === "ice" ? "true" : "false");
+    $("rice-fields").hidden = fw !== "rice";
+    $("ice-fields").hidden = fw !== "ice";
+    updatePreview(); render();
+  }
+  $("fw-rice").addEventListener("click", function () { setFramework("rice"); });
+  $("fw-ice").addEventListener("click", function () { setFramework("ice"); });
+  ["f-name", "f-notes", "f-reach", "f-impact", "f-confidence", "f-effort",
+   "f-ice-impact", "f-ice-confidence", "f-ice-ease"].forEach(function (id) {
+    $(id).addEventListener("input", updatePreview);
+    $(id).addEventListener("change", updatePreview);
+  });
+
+  function resetForm() {
+    editingId = null;
+    $("item-form").reset();
+    $("f-reach").value = 1000; $("f-impact").value = "2"; $("f-confidence").value = 80; $("f-effort").value = 4;
+    $("f-ice-impact").value = 8; $("f-ice-confidence").value = 7; $("f-ice-ease").value = 6;
+    $("submit-btn").textContent = "Add to roadmap";
+    $("cancel-edit").hidden = true;
+    $("add-heading").textContent = "Add an initiative";
+    updatePreview();
+  }
+  $("cancel-edit").addEventListener("click", resetForm);
+
+  function openPayDialog() {
+    $("pay-note").textContent = PAY_NOTE;
+    var d = $("pay-dialog");
+    if (typeof d.showModal === "function") { if (!d.open) d.showModal(); }
+    else { d.setAttribute("open", ""); }
+  }
+  $("buy-full").addEventListener("click", function () {
+    if (isFull) { toast("Full is already active in this browser."); return; }
+    openPayDialog();
+  });
+  $("pay-close").addEventListener("click", function () { $("pay-dialog").close(); });
+  $("copy-note").addEventListener("click", function () {
+    var done = function () { toast("Payment note copied — add your email in place of your@email.com."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PAY_NOTE).then(done, function () { toast("Copy failed — type the note exactly as shown."); });
+    } else { toast("Type the note exactly as shown on Razorpay."); }
+  });
+
+  $("activate-btn").addEventListener("click", function () {
+    var code = $("activation-code").value;
+    if (isValidActivationCode(code)) {
+      isFull = true; lsSet(LS_FULL, "1");
+      $("activation-code").value = "";
+      $("activate-msg").textContent = "Full activated — unlimited items and exports are unlocked in this browser.";
+      toast("Full activated. Unlimited items + exports unlocked.");
+      render();
+    } else {
+      $("activate-msg").textContent = "That code did not match. Check for typos, or confirm your ₹499 payment was verified — activation usually arrives within one working day.";
+    }
+  });
+
+  $("item-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var draft = readForm();
+    if (!draft.name) { toast("Give the initiative a name first."); $("f-name").focus(); return; }
+    if (editingId) {
+      items = items.map(function (it) {
+        if (it.id !== editingId) return it;
+        var merged = {}; for (var k in it) merged[k] = it[k];
+        for (var j in draft) merged[j] = draft[j];
+        return merged;
+      });
+      toast("“" + draft.name + "” updated and re-ranked.");
+    } else {
+      if (!isFull && items.length >= FREE_LIMIT) {
+        toast("Free limit reached (" + FREE_LIMIT + " items). Unlock Full for unlimited items.");
+        openPayDialog();
+        return;
+      }
+      draft.id = "i" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+      items.push(draft);
+      toast("“" + draft.name + "” added to the ranked roadmap.");
+    }
+    saveItems(); resetForm(); render();
+  });
+
+  function startEdit(id) {
+    var it = null;
+    items.forEach(function (x) { if (x.id === id) it = x; });
+    if (!it) return;
+    editingId = id;
+    $("f-name").value = it.name || ""; $("f-notes").value = it.notes || "";
+    $("f-reach").value = it.reach; $("f-impact").value = String(it.impact);
+    $("f-confidence").value = it.confidence; $("f-effort").value = it.effort;
+    $("f-ice-impact").value = it.iceImpact; $("f-ice-confidence").value = it.iceConfidence;
+    $("f-ice-ease").value = it.iceEase;
+    $("submit-btn").textContent = "Save changes";
+    $("cancel-edit").hidden = false;
+    $("add-heading").textContent = "Edit initiative";
+    updatePreview();
+    $("tool").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("f-name").focus();
+  }
+  function removeItem(id) {
+    var gone = null;
+    items = items.filter(function (x) { if (x.id === id) gone = x; return x.id !== id; });
+    if (editingId === id) resetForm();
+    saveItems(); render();
+    if (gone) toast("Removed “" + gone.name + "”.");
+  }
+
+  function render() {
+    var ranked = rankItems(items, framework);
+    var counts = { now: 0, next: 0, later: 0 };
+    ranked.forEach(function (it) { counts[it.bucket]++; });
+    $("stat-total").textContent = ranked.length;
+    $("stat-now").textContent = counts.now;
+    $("stat-next").textContent = counts.next;
+    $("stat-later").textContent = counts.later;
+
+    var top = ranked[0];
+    $("top-pick").hidden = !top;
+    if (top) {
+      $("top-pick-name").textContent = top.name;
+      $("top-pick-score").textContent = (framework === "ice" ? "ICE " : "RICE ") + fmtScore(top.score, framework);
+    }
+    $("empty-state").hidden = ranked.length > 0;
+    var max = top ? Math.max(top.score, 0.0001) : 1;
+    $("ranked-list").innerHTML = ranked.map(function (it) {
+      var chips = framework === "ice"
+        ? "<span class=\"chip\">Impact " + escapeHtml(it.iceImpact) + "</span>" +
+          "<span class=\"chip\">Confidence " + escapeHtml(it.iceConfidence) + "</span>" +
+          "<span class=\"chip\">Ease " + escapeHtml(it.iceEase) + "</span>"
+        : "<span class=\"chip\">Reach " + escapeHtml(it.reach) + "</span>" +
+          "<span class=\"chip\">Impact " + escapeHtml(it.impact) + "</span>" +
+          "<span class=\"chip\">Confidence " + escapeHtml(it.confidence) + "%</span>" +
+          "<span class=\"chip\">Effort " + escapeHtml(it.effort) + " pw</span>";
+      return "<li class=\"item bucket-" + it.bucket + "\">" +
+        "<div class=\"item-top\"><div class=\"rank\">" + it.rank + "</div>" +
+        "<div class=\"item-main\"><div class=\"item-name\">" + escapeHtml(it.name) + "</div>" +
+        (it.notes ? "<div class=\"item-notes\">" + escapeHtml(it.notes) + "</div>" : "") +
+        "<div class=\"item-meta\"><span class=\"chip bucket-" + it.bucket + "\">" +
+          it.bucket.charAt(0).toUpperCase() + it.bucket.slice(1) + "</span>" + chips + "</div></div>" +
+        "<div class=\"item-score\"><div class=\"s\">" + fmtScore(it.score, framework) + "</div>" +
+        "<div class=\"u\">" + (framework === "ice" ? "ICE / 10" : "RICE") + "</div></div></div>" +
+        "<div class=\"bar\" aria-hidden=\"true\"><i style=\"width:" + Math.max(2, Math.round(it.score / max * 100)) + "%\"></i></div>" +
+        "<div class=\"item-actions\">" +
+        "<button type=\"button\" class=\"btn small\" data-edit=\"" + escapeHtml(it.id) + "\">Edit</button>" +
+        "<button type=\"button\" class=\"btn small\" data-remove=\"" + escapeHtml(it.id) + "\">Remove</button>" +
+        "</div></li>";
+    }).join("");
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-edit]"), function (btn) {
+      btn.addEventListener("click", function () { startEdit(btn.getAttribute("data-edit")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-remove]"), function (btn) {
+      btn.addEventListener("click", function () { removeItem(btn.getAttribute("data-remove")); });
+    });
+
+    if (isFull) {
+      $("limit-note").innerHTML = "<strong>Full active.</strong> Unlimited initiatives and exports unlocked in this browser.";
+      $("export-note").textContent = "Full active — exports unlocked. Your items are saved only in this browser on this device.";
+      $("full-status").textContent = "Full is active in this browser. Thank you!";
+      $("buy-full").textContent = "Full active ✓";
+    } else {
+      var left = Math.max(0, FREE_LIMIT - items.length);
+      $("limit-note").innerHTML = "Free plan: <strong>" + items.length + " of " + FREE_LIMIT + "</strong> items used" +
+        (left > 0 ? " (" + left + " left)." : ". Unlock Full (₹499) for unlimited items and exports.");
+    }
+  }
+
+  function requireFull(action) {
+    if (isFull) return true;
+    toast(action + " is part of Full (₹499 one-time).");
+    openPayDialog();
+    return false;
+  }
+  $("export-csv").addEventListener("click", function () {
+    if (!requireFull("CSV export")) return;
+    if (!items.length) { toast("Add at least one initiative first."); return; }
+    var blob = new Blob([toCsv(rankItems(items, framework), framework)], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ranked-roadmap-" + framework + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    toast("Ranked roadmap downloaded as CSV.");
+  });
+  $("export-md").addEventListener("click", function () {
+    if (!requireFull("Markdown export")) return;
+    if (!items.length) { toast("Add at least one initiative first."); return; }
+    var md = toMarkdown(rankItems(items, framework), framework);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).then(
+        function () { toast("Ranked roadmap copied as Markdown."); },
+        function () { toast("Copy failed in this browser — use CSV export instead."); });
+    } else { toast("Clipboard unavailable here — use CSV export instead."); }
+  });
+  $("export-print").addEventListener("click", function () {
+    if (!requireFull("Print / PDF")) return;
+    window.print();
+  });
+  $("clear-all").addEventListener("click", function () {
+    if (!items.length) { toast("The list is already empty."); return; }
+    if (!window.confirm("Remove all " + items.length + " initiatives from this device? This cannot be undone.")) return;
+    items = []; resetForm(); saveItems(); render();
+    toast("Roadmap cleared.");
+  });
+  $("load-samples").addEventListener("click", function () {
+    var samples = sampleItems().filter(function (s) {
+      return !items.some(function (x) { return x.name === s.name; });
+    });
+    if (!samples.length) { toast("Sample items are already in your list."); return; }
+    if (!isFull && items.length + samples.length > FREE_LIMIT) {
+      toast("Samples would exceed the free limit of " + FREE_LIMIT + " items.");
+      openPayDialog(); return;
+    }
+    items = items.concat(samples); saveItems(); render();
+    toast("Sample initiatives added — edit or remove them freely.");
+  });
+
+  loadState();
+  setFramework(framework);
+  resetForm();
+  render();
+}
+</script>
+</body>
+</html>
