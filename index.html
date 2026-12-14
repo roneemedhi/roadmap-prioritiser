@@ -430,6 +430,7 @@ dialog p{color:var(--muted)}
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://auth.productbyronee.me/admin-check.js"></script>
 <script>
 "use strict";
 var FREE_LIMIT = 6;
@@ -816,6 +817,8 @@ if (typeof document !== "undefined") {
   setFramework(framework);
   resetForm();
   render();
+/* Admin access (shared auth): full access, no payment. */
+(function(){function adminUnlock(){isFull=true;lsSet(LS_FULL,'1');render();}window.addEventListener('admin-unlocked',adminUnlock);if(window.__adminReady)window.__adminReady.then(function(a){if(a)adminUnlock();});})();
 }
 </script>
 </body>
