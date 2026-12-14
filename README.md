@@ -1,23 +1,18 @@
-# Roadmap Prioritiser
+# Product Roadmap Prioritiser
 
-> Compare and rank product initiatives using impact, effort, and strategic fit.
-
-🚀 **Live Interactive Demo:** [Launch App](https://productbyronee.me)  
+🚀 **Live Production App:** [https://roadmap.productbyronee.me](https://roadmap.productbyronee.me)
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
----
+Live: https://roadmap.productbyronee.me
 
-## Overview
+Static website deployed on Cloudflare Pages. Payments via Razorpay payment link; activation after payment verification.
 
-**Roadmap Prioritiser** is an interactive web application designed to support the workflow described above.
+## Repository Structure
 
-## Key Capabilities
+- Source code is organised in this repository (`src/` where applicable, otherwise the static site entry point).
+- `tests/` — smoke tests (`node tests/smoke.test.mjs`).
+- `.github/` — issue/pull-request templates, CODEOWNERS and CI workflow.
 
-- **Focused Workflow:** Compare candidate initiatives with consistent criteria.
-- **Useful Decisions:** Balance impact, effort, and strategic fit.
-- **Practical Outcomes:** Create a ranked view of roadmap opportunities.
+## Contributing, Security and Changelog
 
-## Tech Stack
-
-- **Frontend:** HTML, CSS, JavaScript
-- **Architecture:** Rapid AI-native 0→1 prototype built by **Ronee Medhi**
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). Never commit secrets, API keys or personal information; use `.env.example` placeholders only.
