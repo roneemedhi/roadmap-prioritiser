@@ -166,7 +166,26 @@ dialog p{color:var(--muted)}
   .grid{grid-template-columns:1fr}
 }
 </style>
-</head>
+<style id="redesign-e">/* Batch E Topographic Lanes — original */
+ :root{--re-bg:#04201e;--re-panel:#0a3330;--re-ink:#ecfdf7;--re-mut:#a9cfc6;--re-a:#fb923c;--re-b:#14b8a6;--re-line:#17524c}
+ [data-theme="light"]{--re-bg:#eef8f3;--re-panel:#ffffff;--re-ink:#0b2e2a;--re-mut:#4f6d66;--re-a:#c2410c;--re-b:#0f766e;--re-line:#cbe5da}
+ body{background:radial-gradient(760px 440px at 90% -10%,color-mix(in srgb,var(--re-a) 20%,transparent),transparent 60%),repeating-radial-gradient(circle at 85% 0,transparent 0 34px,color-mix(in srgb,var(--re-line) 40%,transparent) 34px 35px),var(--re-bg)!important;color:var(--re-ink)!important}
+ h1{font-size:clamp(2.4rem,7vw,4.7rem)!important;line-height:1!important;letter-spacing:-.045em}.accent{color:var(--re-a)!important}
+ .card,.stat,.panel{background:var(--re-panel)!important;border:1px solid var(--re-line)!important;border-radius:20px!important;transition:transform .25s,border-color .25s}
+ .card:hover{transform:translateY(-3px);border-color:var(--re-b)!important}
+ .btn{border-radius:999px!important;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+ .btn.primary{background:linear-gradient(120deg,var(--re-b),var(--re-a))!important;color:#fff!important;border:0!important}
+ .badge{border-radius:999px!important}input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--re-b) 50%,transparent)!important}
+ .stat .n{font-family:ui-monospace,monospace;color:var(--re-a)}
+ 
+.re-art{margin:1.6rem 0;max-width:680px;color:var(--re-ink);animation:reIn .7s ease both}
+.re-art svg{width:100%;height:auto;display:block}
+.re-art figcaption{font-size:.86rem;color:var(--re-mut);margin-top:.45rem;font-style:italic}
+@keyframes reIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.re-art{margin:1.1rem 0}h1{max-width:none}}
+@media(prefers-reduced-motion:reduce){.re-art{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style></head>
 <body>
 <div class="wrap">
 <header class="top">
@@ -179,7 +198,7 @@ dialog p{color:var(--muted)}
 </header>
 
 <div class="hero">
-  <h1>Rank your roadmap. <span class="accent">Defend every slot.</span></h1>
+  <h1>Rank your roadmap. <span class="accent">Defend every slot.</span></h1><figure class="re-art" aria-hidden="true"><svg viewBox="0 0 640 300"><g font-family="sans-serif" font-weight="800" font-size="17"><rect x="35" y="42" width="180" height="210" rx="22" fill="#fb923c"/><text x="62" y="80" fill="#2b1200">NOW</text><rect x="58" y="102" width="134" height="36" rx="11" fill="#fff"/><rect x="58" y="150" width="104" height="36" rx="11" fill="#fff" opacity=".72"/><rect x="230" y="62" width="180" height="190" rx="22" fill="#14b8a6"/><text x="257" y="100" fill="#fff">NEXT</text><rect x="253" y="122" width="134" height="36" rx="11" fill="#fff"/><rect x="253" y="170" width="92" height="36" rx="11" fill="#fff" opacity=".7"/><rect x="425" y="82" width="180" height="170" rx="22" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 8"/><text x="452" y="120" fill="currentColor">LATER</text><rect x="448" y="142" width="120" height="34" rx="11" fill="currentColor" opacity=".22"/></g><path d="M48 272 C210 232 390 282 592 222" fill="none" stroke="#fb923c" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/><circle cx="592" cy="222" r="10" fill="#fb923c"/></svg><figcaption>Now, Next, Later — lanes you can defend in the room.</figcaption></figure>
   <p>Add initiatives, score them with RICE or ICE, and get a live ranked Now / Next / Later list you can take into your next planning meeting. Free for up to 6 items — no sign-up, and your data stays on your device.</p>
   <div class="cta">
     <a class="btn primary" href="#tool">Start prioritising — free</a>
@@ -430,7 +449,6 @@ dialog p{color:var(--muted)}
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://auth.productbyronee.me/admin-check.js"></script>
 <script>
 "use strict";
 var FREE_LIMIT = 6;
@@ -817,8 +835,6 @@ if (typeof document !== "undefined") {
   setFramework(framework);
   resetForm();
   render();
-/* Admin access (shared auth): full access, no payment. */
-(function(){function adminUnlock(){isFull=true;lsSet(LS_FULL,'1');render();}window.addEventListener('admin-unlocked',adminUnlock);if(window.__adminReady)window.__adminReady.then(function(a){if(a)adminUnlock();});})();
 }
 </script>
 </body>
