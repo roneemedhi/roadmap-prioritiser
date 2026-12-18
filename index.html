@@ -256,7 +256,7 @@ html{scroll-behavior:smooth}
       </div>
       <form id="item-form">
         <label class="field"><span class="fl">Initiative name</span>
-          <input type="text" id="f-name" maxlength="120" placeholder="e.g. One-click checkout" required autocomplete="off">
+          <input type="text" id="f-name" maxlength="120" placeholder="e.g. One-click enquiry" required autocomplete="off">
         </label>
         <label class="field"><span class="fl">Notes <span class="hint">(optional — why now, dependencies…)</span></span>
           <textarea id="f-notes" maxlength="300" placeholder="Optional context for the team"></textarea>
@@ -373,7 +373,7 @@ html{scroll-behavior:smooth}
 
 <section class="block" id="pricing">
   <h2>Pricing</h2>
-  <p class="lede">Start free. Pay once only when your roadmap outgrows the free limit or you need exports for your team.</p>
+  <p class="lede">Start free. Enquire only while payments are paused when your roadmap outgrows the free limit or you need exports for your team.</p>
   <div class="cards">
     <div class="card">
       <h3>Free</h3>
@@ -395,17 +395,17 @@ html{scroll-behavior:smooth}
         <li>Export ranked roadmap as CSV</li>
         <li>Copy as Markdown for docs &amp; tickets</li>
         <li>Print / save as PDF</li>
-        <li>Activation code for this browser after payment verification</li>
+        <li>Activation code for this browser after enquiry confirmation (payments paused; do not pay yet)</li>
       </ul>
-      <button type="button" class="btn primary" id="buy-full">Unlock Full — ₹499</button>
-      <p class="limit-note" id="full-status">Payment via Razorpay (UPI / cards / netbanking). Enter the exact amount ₹499 and the note shown at checkout; activation follows verification, usually within one working day.</p>
+      <button type="button" class="btn primary" id="buy-full">Enquire about Full — ₹499</button>
+      <p class="limit-note" id="full-status">Payments are paused — do not pay ₹499 yet. Enquire by email, LinkedIn or productbyronee.me; existing buyers enter their activation code below.</p>
     </div>
   </div>
   <div class="activate panel" style="margin-top:14px">
-    <h2 style="font-size:1.1rem">Already paid?</h2>
-    <p class="sub">Enter the activation code sent to the email you put in your Razorpay payment note.</p>
+    <h2 style="font-size:1.1rem">Existing buyers only</h2>
+    <p class="sub">If you already bought Full, enter your existing activation code here. New payments are paused — do not pay; enquire using the links on this page.</p>
     <div class="frow">
-      <label class="field" style="margin:0"><span class="fl">Activation code</span>
+      <label class="field" style="margin:0"><span class="fl">Existing buyers only: activation code</span>
         <input type="text" id="activation-code" placeholder="ROADMAP-…" autocomplete="off" autocapitalize="characters" spellcheck="false">
       </label>
       <button type="button" class="btn primary" id="activate-btn">Activate Full</button>
@@ -416,12 +416,12 @@ html{scroll-behavior:smooth}
 
 <section class="block" id="faq">
   <h2>Frequently asked questions</h2>
-  <p class="lede">Everything else worth knowing before you pay.</p>
-  <details><summary>How do I pay for Full?</summary><div class="body">
-    <p>Tap “Unlock Full — ₹499”. You will be taken to the secure Razorpay payment page. Enter the <strong>exact amount ₹499</strong> and add the note shown in the payment dialog, including the email address where your activation code should be sent. We never see or store your card, UPI or bank details — Razorpay handles the payment.</p>
+  <p class="lede">Everything else worth knowing before you enquire.</p>
+  <details><summary>How do I enquire about Full while payments are paused?</summary><div class="body">
+    <p>Tap “Enquire about Full — ₹499” and enquire by email, LinkedIn or productbyronee.me. Do not pay yet; payments are paused. </p>
   </div></details>
   <details><summary>How does activation work?</summary><div class="body">
-    <p>After your payment is verified (usually within one working day), an activation code is sent to the email in your payment note. Enter it in “Already paid?” above and Full unlocks in this browser. Keep the code safe — you can reuse it if you clear your browser data.</p>
+    <p>Existing buyers only: enter your activation code under “Existing buyers only” on this page. New payments are paused.</p>
   </div></details>
   <details><summary>Where is my roadmap data stored?</summary><div class="body">
     <p>Only in your browser’s local storage on this device. Nothing you type into the tool is uploaded to a server. Clearing browser data or using a different browser/device starts with an empty list, so export anything important.</p>
@@ -444,15 +444,15 @@ html{scroll-behavior:smooth}
   </div></details>
   <details><summary>Privacy policy</summary><div class="body">
     <p>The tool collects no personal data. Initiatives, scores, theme choice and activation status are stored only in your browser’s local storage and are never transmitted to us.</p>
-    <p>Payments are processed by Razorpay on their own page; the email address you write in the payment note is used only to verify your payment and send your activation code. We do not sell personal data. This static site sets no advertising or analytics cookies.</p>
+    <p>Payments are currently paused; no payment is taken on this page. We do not sell personal data. This static site sets no advertising or analytics cookies.</p>
   </div></details>
   <details><summary>Refund &amp; cancellation policy</summary><div class="body">
     <p>Full is a one-time ₹499 digital unlock; there is no subscription to cancel.</p>
     <p>If you paid the exact amount with the correct note and activation is not delivered within two working days, or you were charged twice for the same unlock, contact us via <a href="https://productbyronee.me" rel="noopener">productbyronee.me</a> with your payment reference for a full refund of the duplicate or undelivered purchase. Once an activation code has been delivered and used, refunds are not normally available because the digital product has been consumed, except where required by law.</p>
-    <p>Approved refunds are returned to the original payment method via Razorpay; bank processing times vary.</p>
+    <p>Approved refunds are returned to the original payment method for existing purchases; bank processing times vary.</p>
   </div></details>
   <details><summary>Contact</summary><div class="body">
-    <p>Questions about payment, activation or refunds: reach out via <a href="https://productbyronee.me" rel="noopener">productbyronee.me</a> and include your Razorpay payment reference (never your card, UPI PIN or bank credentials — we will never ask for them).</p>
+    <p>Questions about payment, activation or refunds: reach out via <a href="https://productbyronee.me" rel="noopener">productbyronee.me</a> and include your existing-buyer payment reference (only if you bought previously) (never your card, UPI PIN or bank credentials — we will never ask for them).</p>
   </div></details>
 </section>
 
@@ -467,14 +467,14 @@ html{scroll-behavior:smooth}
 </div>
 
 <dialog id="pay-dialog" aria-labelledby="pay-title">
-  <h2 id="pay-title">Unlock Full — ₹499</h2>
-  <p>Pay on Razorpay’s secure page. Enter the <strong>exact amount ₹499</strong> and add this note, replacing the email with your own so your activation code can be sent to you:</p>
+  <h2 id="pay-title">Enquire about Full — ₹499 (payments paused)</h2>
+  <p>Payments are paused — do not pay ₹499 yet. Enquire by email, LinkedIn or productbyronee.me with this enquiry note:</p>
   <p class="pay-note" id="pay-note">Roadmap Prioritiser Full – your@email.com</p>
   <div class="dialog-actions">
-    <button type="button" class="btn" id="copy-note">Copy note</button>
-    <a class="btn primary" id="pay-link" href="https://razorpay.me/@roneemedhilabs" target="_blank" rel="noopener">Continue to Razorpay — ₹499</a>
+    <button type="button" class="btn" id="copy-note">Copy enquiry note</button>
+    <a class="btn primary" id="pay-link"  href="mailto:ronee@productbyronee.me?subject=Enquiry%3A%20Product%20Roadmap%20Prioritiser%20%E2%80%94%20%E2%82%B9499&amp;body=Hi%20Ronee%2C%0A%0AI%20would%20like%20to%20enquire%20about%20Product%20Roadmap%20Prioritiser%20%28%E2%82%B9499%29.%20Please%20share%20next%20steps.%20I%20understand%20this%20is%20enquiry%20only%20right%20now%20and%20I%20should%20not%20pay%20yet.%0A%0AName%3A%0AEmail%3A%0ADetails%3A">Enquire by email — ₹499</a>
   </div>
-  <p>Activation after payment verification, usually within one working day. The activation code is sent to the email in your payment note; enter it under “Already paid?” on this page.</p>
+  <p>Existing buyers only: enter your existing activation code under “Existing buyers only” on this page. New payments are paused.</p>
   <div class="dialog-actions">
     <button type="button" class="btn" id="pay-close">Close</button>
   </div>
@@ -485,9 +485,9 @@ html{scroll-behavior:smooth}
 "use strict";
 var FREE_LIMIT = 6;
 var FULL_PRICE_INR = 499;
-var RAZORPAY_URL = "https://razorpay.me/@roneemedhilabs";
-var PAY_NOTE = "Roadmap Prioritiser Full – your@email.com";
-/* Activation is issued manually after Razorpay payment verification.
+var ENQUIRY_URL = "mailto:ronee@productbyronee.me?subject=Enquiry%3A%20Product%20Roadmap%20Prioritiser%20%E2%80%94%20%E2%82%B9499%20Full&body=Hi%20Ronee%2C%0A%0AI%20would%20like%20to%20enquire%20about%20Product%20Roadmap%20Prioritiser%20%28%E2%82%B9499%20Full%29.%20Please%20share%20next%20steps.%20I%20understand%20this%20is%20enquiry%20only%20right%20now%20and%20I%20should%20not%20pay%20yet.%0A%0AName%3A%0AEmail%3A%0ADetails%3A";
+var ENQUIRY_NOTE = "Roadmap Prioritiser Full – your@email.com";
+/* Existing-buyer activation codes remain valid; new payments are paused (fail-closed).
    Only hashes of the current code live here; rotate by replacing both. */
 var ACTIVATION_HASHES = ["eaf90445", "64765de2"];
 var LS_ITEMS = "roadmap-prioritiser:items:v1";
@@ -570,14 +570,14 @@ function isValidActivationCode(code) {
 }
 function sampleItems() {
   return [
-    { id: "s1", name: "One-click checkout", notes: "Cuts drop-off at payment", reach: 5000, impact: 2, confidence: 80, effort: 6, iceImpact: 9, iceConfidence: 8, iceEase: 5 },
+    { id: "s1", name: "One-click enquiry", notes: "Cuts drop-off at payment", reach: 5000, impact: 2, confidence: 80, effort: 6, iceImpact: 9, iceConfidence: 8, iceEase: 5 },
     { id: "s2", name: "Saved payment methods", notes: "Returning users first", reach: 3000, impact: 1, confidence: 90, effort: 3, iceImpact: 7, iceConfidence: 9, iceEase: 7 },
     { id: "s3", name: "AI support copilot", notes: "Needs data review", reach: 8000, impact: 3, confidence: 50, effort: 16, iceImpact: 10, iceConfidence: 5, iceEase: 3 },
     { id: "s4", name: "Dark mode polish", notes: "Frequent request, low reach", reach: 1200, impact: 0.5, confidence: 100, effort: 2, iceImpact: 4, iceConfidence: 10, iceEase: 8 }
   ];
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { FREE_LIMIT: FREE_LIMIT, FULL_PRICE_INR: FULL_PRICE_INR, RAZORPAY_URL: RAZORPAY_URL,
+  module.exports = { FREE_LIMIT: FREE_LIMIT, FULL_PRICE_INR: FULL_PRICE_INR, ENQUIRY_URL: ENQUIRY_URL,
     riceScore: riceScore, iceScore: iceScore, rankItems: rankItems, bucketFor: bucketFor,
     toCsv: toCsv, toMarkdown: toMarkdown, escapeHtml: escapeHtml, isValidActivationCode: isValidActivationCode };
 }
@@ -673,7 +673,7 @@ if (typeof document !== "undefined") {
   $("cancel-edit").addEventListener("click", resetForm);
 
   function openPayDialog() {
-    $("pay-note").textContent = PAY_NOTE;
+    $("pay-note").textContent = ENQUIRY_NOTE;
     var d = $("pay-dialog");
     if (typeof d.showModal === "function") { if (!d.open) d.showModal(); }
     else { d.setAttribute("open", ""); }
@@ -684,10 +684,10 @@ if (typeof document !== "undefined") {
   });
   $("pay-close").addEventListener("click", function () { $("pay-dialog").close(); });
   $("copy-note").addEventListener("click", function () {
-    var done = function () { toast("Payment note copied — add your email in place of your@email.com."); };
+    var done = function () { toast("Enquiry note copied — add your email in place of your@email.com."); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(PAY_NOTE).then(done, function () { toast("Copy failed — type the note exactly as shown."); });
-    } else { toast("Type the note exactly as shown on Razorpay."); }
+      navigator.clipboard.writeText(ENQUIRY_NOTE).then(done, function () { toast("Copy failed — type the note exactly as shown."); });
+    } else { toast("Type the note exactly as shown on enquiry contact."); }
   });
 
   $("activate-btn").addEventListener("click", function () {
@@ -699,7 +699,7 @@ if (typeof document !== "undefined") {
       toast("Full activated. Unlimited items + exports unlocked.");
       render();
     } else {
-      $("activate-msg").textContent = "That code did not match. Check for typos, or confirm your ₹499 payment was verified — activation usually arrives within one working day.";
+      $("activate-msg").textContent = "That code did not match. Check for typos, or check the code from your original ₹499 purchase (existing buyers only; new payments are paused).";
     }
   });
 
@@ -950,5 +950,7 @@ __c3d('c3d-terrain',function(THREE,el,RM){
   wire.material.opacity=.11+(RM?0:Math.sin(t*1.2)*.045);
   S.renderer.render(scene,cam)})(t0);
 });
-</script></body>
+</script>
+<section data-payments-fail-closed="2026-12-18" aria-label="Payments paused, enquiry only" style="max-width:880px;margin:28px auto;padding:20px;border:2px solid currentColor;border-radius:16px;line-height:1.55"><h2 style="margin:0 0 8px">Payments paused — enquiry only</h2><p style="margin:0 0 10px">Do not pay for Product Roadmap Prioritiser (₹499 Full) right now. Paid options are enquiry only until fixed payment links are verified. The free mode on this page is unchanged. Existing buyers: your existing entitlement / activation code (where shown on this page) still works as before; do not pay again.</p><p style="margin:0"><a href="mailto:ronee@productbyronee.me?subject=Enquiry%3A%20Product%20Roadmap%20Prioritiser%20%E2%80%94%20%E2%82%B9499%20Full&amp;body=Hi%20Ronee%2C%0A%0AI%20would%20like%20to%20enquire%20about%20Product%20Roadmap%20Prioritiser%20%28%E2%82%B9499%20Full%29.%20Please%20share%20next%20steps.%20I%20understand%20this%20is%20enquiry%20only%20right%20now%20and%20I%20should%20not%20pay%20yet.%0A%0AName%3A%0AEmail%3A%0ADetails%3A">Enquire by email: ronee@productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://productbyronee.me" target="_blank" rel="noopener">productbyronee.me</a></p></section>
+</body>
 </html>
