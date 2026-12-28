@@ -1,46 +1,48 @@
 # Product Roadmap Prioritiser
 
-Self-contained static web app: rank product initiatives with RICE and ICE
-prioritisation scoring, see a live ranked Now / Next / Later list, and export
-it (CSV / Markdown / print) on the paid tier.
+> Every roadmap has more good ideas than capacity. Rank them in the open.
 
-- **Live target:** https://roadmap.productbyronee.me (Cloudflare Pages, ₹0)
-- **Repo (private):** `roadmap-prioritiser`
-- **Pricing:** Free up to 6 items · Full ₹499 one-time (unlimited items + exports)
-- **Payments paused:** Full ₹499 is enquiry only. Do not pay yet; enquire by email, LinkedIn or productbyronee.me. Existing buyers keep their activation code.
+Compare product initiatives with RICE and ICE scoring, see a live Now, Next and Later list, and make the trade-offs visible before the planning meeting turns into advocacy.
 
-## Deploy (Cloudflare Pages, free tier)
+🚀 **Live Interactive Demo:** [Launch App](https://roadmap.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
-1. Push this folder to the private GitHub repo `roadmap-prioritiser`.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
-3. Framework preset: **None**. Build command: *(empty)*. Output directory: `/`.
-4. Custom domain: `roadmap.productbyronee.me`.
+![Product Roadmap Prioritiser home screen, Rank your roadmap, Defend every slot, with Now Next Later terrain view](docs/preview-desktop.jpg)
 
-No build step, no dependencies, no server, no database, no analytics.
-All user data stays in the visitor's browser localStorage.
+## Who it is for
 
-## Activation codes
+Product managers and founders who need a ranking they can defend, slot by slot.
 
-The page stores only hashes of the current activation code
-(`ACTIVATION_HASHES` in `index.html`). To rotate the code, compute the two
-hashes of the new code with the `codeHashes` function in the page script and
-replace the constants. Note: this is a soft client-side gate appropriate for a
-₹0 static deployment — it is not server-enforced entitlement.
+## What it does
 
-## Files
+- RICE and ICE scoring side by side, notice where the ranking flips.
+- Live Now, Next and Later list, the roadmap as terrain, each feature a peak sized by its RICE score.
+- Free for up to 6 items, score impact, effort and strategic fit.
+- Export on the full version, CSV, Markdown and print.
+- Self-contained static app, your data stays in your browser, no account.
 
-- `index.html` — the entire app (HTML + CSS + JS, no external requests
-  except enquiry links)
-- `_headers` — Cloudflare Pages security headers
-- `robots.txt`, `sitemap.xml` — SEO
+## What to try first
 
-## Payments paused — enquiry only (fail-closed, 18 Dec 2026)
+1. Add up to six initiatives free and score impact, effort and strategic fit.
+2. Sort by RICE, then by ICE, and notice where the ranking flips.
+3. Use the Now, Next and Later list as the meeting agenda.
 
-Do not pay for Product Roadmap Prioritiser (₹499 Full) right now and do not deploy any old zip containing a payment link.
-Paid options are enquiry only until fixed payment links are verified:
-- Email: mailto:ronee@productbyronee.me (subject: Enquiry: Product Roadmap Prioritiser — ₹499 Full)
-- LinkedIn: https://www.linkedin.com/in/roneemedhi
-- Portfolio: https://productbyronee.me
+## Status
 
-Free mode is unchanged. Existing buyers keep their existing entitlement / activation code where the app has one; do not delete entitlements.
-Local patch only: not deployed, committed or pushed.
+Free up to 6 items. Full version, unlimited items and exports, is listed at ₹499, enquiry only while payments are paused, with no payment link in the app. Enquire via [productbyronee.me](https://productbyronee.me).
+
+## Run locally
+
+Static site, no build step, no dependencies. Serve the folder with any static server, for example `python3 -m http.server 8000`, then visit http://localhost:8000.
+
+## Tech stack
+
+Single-file HTML, CSS and JavaScript, static site on Cloudflare Pages. No server, no database, data in browser localStorage.
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, keep changes focused, and describe how you tested them. Never commit secrets, API keys or personal information.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
