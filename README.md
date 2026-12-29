@@ -9,6 +9,8 @@ Compare product initiatives with RICE and ICE scoring, see a live Now, Next and 
 
 ![Product Roadmap Prioritiser home screen, Rank your roadmap, Defend every slot, with Now Next Later terrain view](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 Product managers and founders who need a ranking they can defend, slot by slot.
