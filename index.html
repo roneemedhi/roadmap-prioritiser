@@ -217,7 +217,12 @@ main section{margin-top:clamp(64px,10vw,140px)}
 @media(max-width:640px){.re-art{margin:1.1rem 0}h1{max-width:none}}
 @media(prefers-reduced-motion:reduce){.re-art{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
-</style></head>
+</style>
+<style id="theme-a11y-fix">/* Theme contrast fixes, 30 Dec 2026 */input::placeholder,textarea::placeholder{color:var(--muted,var(--mut,#5b6478));opacity:1}
+.chip.bucket-now,.badge,.l{color:#0a6b66!important}
+[data-theme="dark"] .chip.bucket-now,[data-theme="dark"] .badge,[data-theme="dark"] .l{color:#5eead4!important}
+</style>
+</head>
 <body>
 <div class="wrap">
 <header class="top">
@@ -952,5 +957,33 @@ __c3d('c3d-terrain',function(THREE,el,RM){
 });
 </script>
 <section data-payments-fail-closed="2026-12-18" aria-label="Payments paused, enquiry only" style="max-width:880px;margin:28px auto;padding:20px;border:2px solid currentColor;border-radius:16px;line-height:1.55"><h2 style="margin:0 0 8px">Payments paused — enquiry only</h2><p style="margin:0 0 10px">Do not pay for Product Roadmap Prioritiser (₹499 Full) right now. Paid options are enquiry only until fixed payment links are verified. The free mode on this page is unchanged. Existing buyers: your existing entitlement / activation code (where shown on this page) still works as before; do not pay again.</p><p style="margin:0"><a href="mailto:ronee@productbyronee.me?subject=Enquiry%3A%20Product%20Roadmap%20Prioritiser%20%E2%80%94%20%E2%82%B9499%20Full&amp;body=Hi%20Ronee%2C%0A%0AI%20would%20like%20to%20enquire%20about%20Product%20Roadmap%20Prioritiser%20%28%E2%82%B9499%20Full%29.%20Please%20share%20next%20steps.%20I%20understand%20this%20is%20enquiry%20only%20right%20now%20and%20I%20should%20not%20pay%20yet.%0A%0AName%3A%0AEmail%3A%0ADetails%3A">Enquire by email: ronee@productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://productbyronee.me" target="_blank" rel="noopener">productbyronee.me</a></p></section>
+
+<script>
+/* Theme toggle accessibility: expose pressed state (pressed = dark theme active). */
+(function(){
+  var btn=null,tries=0;
+  var timer=setInterval(function(){
+    btn=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]');
+    if(btn||++tries>40){clearInterval(timer);if(btn)init();}
+  },250);
+  function init(){
+  function isDark(){
+    var h=document.documentElement;
+    if(h.getAttribute('data-theme'))return h.getAttribute('data-theme')==='dark';
+    if(document.body.classList.contains('dark'))return true;
+    if(document.body.classList.contains('light'))return false;
+    var m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+    if(!m)return false;
+    var lum=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;
+    return lum<0.35;
+  }
+  function sync(){var b=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]')||btn;if(b)b.setAttribute('aria-pressed',isDark()?'true':'false');}
+  sync();
+  btn.addEventListener('click',function(){setTimeout(sync,60);});
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
+  }
+})();
+</script>
 </body>
 </html>

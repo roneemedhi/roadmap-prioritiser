@@ -6,4 +6,7 @@ const readme = readFileSync("README.md","utf8");
 assert.ok(readme.includes("https://roadmap.productbyronee.me"), "README must link the individual live app URL");
 assert.ok(readme.includes("Full Executive Portfolio"), "README must keep portfolio separate");
 assert.ok(!/[A-Za-z0-9._%+-]+\x40[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(readme.replace(/[^\s@]+@example\.invalid/g, "")), "no real email-shaped value in README");
+const themeHtml = readFileSync("index.html", "utf8");
+assert.ok(themeHtml.includes('id="theme-a11y-fix"'), "theme contrast overrides present");
+assert.ok(themeHtml.includes("aria-pressed"), "theme toggle exposes aria-pressed");
 console.log("roadmap-prioritiser smoke tests passed");
