@@ -1,0 +1,12 @@
+import assert from "node:assert";
+import { clamp, clampNumber, riceScore, iceScore } from "../src/logic.js";
+assert.equal(clampNumber(2000000), 1000000);
+assert.equal(clampNumber(-50), 0);
+assert.equal(clampNumber("nope"), 0);
+assert.equal(clamp(Infinity, 0, 1000000), 0);
+assert.ok(Number.isFinite(riceScore({ reach: 1e12, impact: 99, confidence: 999, effort: 0 })));
+assert.ok(Number.isFinite(riceScore({})));
+assert.ok(Number.isFinite(riceScore({ reach: "x", impact: NaN, confidence: Infinity, effort: -5 })));
+assert.equal(riceScore({ reach: 2000000, impact: 1, confidence: 100, effort: 1 }), 1000000);
+assert.ok(iceScore({ iceImpact: 99, iceConfidence: -1, iceEase: "x" }) <= 10);
+console.log("roadmap-prioritiser edge tests passed");
